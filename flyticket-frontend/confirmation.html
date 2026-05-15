@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Ticket Confirmation - FlyTicket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f7f9; }
+        .ticket-box { background: #fff; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden; border: 1px solid #ddd; margin-top: 30px; max-width: 800px; }
+        .ticket-header { background-color: #0d6efd; color: white; padding: 20px; }
+        @media print {
+            body { background-color: white; margin: 0; padding: 0; }
+            .no-print { display: none !important; }
+            .ticket-box { box-shadow: none; border: 2px solid #ccc; margin: 0 auto; width: 100%; }
+            .ticket-header { background-color: #0d6efd !important; color: white !important; -webkit-print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+<div class="container d-flex flex-column align-items-center">
+    <div class="alert alert-success mt-4 no-print w-100" style="max-width: 800px;" role="alert">
+        Booking Successful! Your e-ticket has been generated.
+    </div>
+    <div class="ticket-box w-100">
+        <div class="ticket-header d-flex justify-content-between align-items-center">
+            <div><h3 class="mb-0">✈️ FlyTicket</h3><small>Electronic Boarding Pass</small></div>
+            <h4 class="mb-0" id="ticket_id_display">TKT-000000</h4>
+        </div>
+        <div class="card-body p-4">
+            <div class="row mb-4 border-bottom pb-3">
+                <div class="col-6"><span class="text-muted text-uppercase" style="font-size: 0.8rem;">Passenger Name</span><h5 class="fw-bold mb-0" id="passenger_name_display">Loading...</h5></div>
+                <div class="col-6 text-end"><span class="badge bg-success">CONFIRMED</span></div>
+            </div>
+            <div class="row text-center mb-4 align-items-center">
+                <div class="col-5 text-end"><span class="text-muted">Origin</span><h2 class="text-primary fw-bold" id="flight_from">CITY 1</h2></div>
+                <div class="col-2 fs-2 text-muted">✈️</div>
+                <div class="col-5 text-start"><span class="text-muted">Destination</span><h2 class="text-primary fw-bold" id="flight_to">CITY 2</h2></div>
+            </div>
+            <div class="row bg-light p-3 rounded text-center">
+                <div class="col-4"><span class="text-muted d-block" style="font-size: 0.8rem;">Flight ID</span><strong id="flight_id">---</strong></div>
+                <div class="col-4 border-start border-end"><span class="text-muted d-block" style="font-size: 0.8rem;">Date & Time</span><strong id="flight_time">---</strong></div>
+                <div class="col-4"><span class="text-muted d-block" style="font-size: 0.8rem;">Seat</span><strong id="seat_number">Not Assigned</strong></div>
+            </div>
+        </div>
+    </div>
+    <div class="mt-4 mb-5 no-print d-flex gap-3">
+        <button class="btn btn-primary btn-lg" onclick="window.print()">Download E-Ticket (PDF)</button>
+        <a href="index.html" class="btn btn-outline-secondary btn-lg">Return to Home</a>
+    </div>
+</div>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('ticket_id_display').innerText = params.get('ticket_id') || 'TKT-000000';
+    document.getElementById('passenger_name_display').innerText = `${params.get('name')} ${params.get('surname')}`.toUpperCase();
+    document.getElementById('flight_from').innerText = params.get('from_city') || '---';
+    document.getElementById('flight_to').innerText = params.get('to_city') || '---';
+    document.getElementById('flight_id').innerText = params.get('flight_no') || '---';
+    document.getElementById('flight_time').innerText = params.get('time') ? new Date(params.get('time')).toLocaleString() : '---';
+    document.getElementById('seat_number').innerText = params.get('seat') || 'Not Assigned';
+</script>
+</body>
+</html>

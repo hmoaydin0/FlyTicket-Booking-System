@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FlyTicket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="#">FlyTicket Admin</a>
+        <div class="navbar-nav ms-auto">
+            <button class="btn btn-outline-danger btn-sm" onclick="logout()">Logout</button>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <ul class="nav nav-tabs mb-4" id="adminTabs" role="tablist">
+        <li class="nav-item">
+            <button class="nav-link active" id="flights-tab" data-bs-toggle="tab" data-bs-target="#flights" type="button">Manage Flights</button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" id="bookings-tab" data-bs-toggle="tab" data-bs-target="#bookings" type="button">View Bookings</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="adminTabContent">
+        <div class="tab-pane fade show active" id="flights">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">Add / Update Flight</div>
+                <div class="card-body">
+                    <form id="flightForm" class="row g-3">
+                        <input type="hidden" id="editing_id">
+                        <div class="col-md-2">
+                            <label class="form-label">Flight ID</label>
+                            <input type="text" class="form-control" id="flight_id" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">From</label>
+                            <select class="form-select" id="from_city" required></select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">To</label>
+                            <select class="form-select" id="to_city" required></select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Departure</label>
+                            <input type="datetime-local" class="form-control" id="departure_time" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Arrival</label>
+                            <input type="datetime-local" class="form-control" id="arrival_time" required>
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-label">Price</label>
+                            <input type="number" class="form-control" id="price" required>
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-label">Seats</label>
+                            <input type="number" class="form-control" id="seats_total" required>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" id="submitBtn" class="btn btn-success w-100">Create Flight</button>
+                            <button type="button" id="cancelBtn" class="btn btn-secondary w-100 mt-2 d-none" onclick="resetForm()">Cancel Edit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <table class="table table-striped table-bordered bg-white shadow-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th><th>From</th><th>To</th><th>Dep. Time</th><th>Price</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="flightTableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="tab-pane fade" id="bookings">
+            <h4 class="mb-3">Recent Ticket Purchases</h4>
+            <table class="table table-hover bg-white shadow-sm">
+                <thead class="table-info">
+                    <tr>
+                        <th>Ticket ID</th><th>Passenger</th><th>Email</th><th>Flight</th><th>Seat</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>
